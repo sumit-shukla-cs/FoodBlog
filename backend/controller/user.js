@@ -3,8 +3,8 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const userSignUp = async (req, res) => {
-  const { email, password } = req.body;
-  if (!email || !password) {
+  const { name,phone,email, password } = req.body;
+  if (!name || !phone ||!email || !password) {
     return res.status(400).json({ message: "Email and password is required" });
   }
   let user = await User.findOne({ email });
@@ -13,6 +13,8 @@ const userSignUp = async (req, res) => {
   }
   const hashPwd = await bcrypt.hash(password, 10);
   const newUser = await User.create({
+    name,
+    phone,
     email,
     password: hashPwd,
   });

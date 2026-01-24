@@ -1,0 +1,181 @@
+/* AddRecipe.css
+   Polished, accessible, responsive styling for Add Recipe form
+   - no :root variables (easy to read)
+   - no global overflow rules (won't break pages)
+   - inputs slightly compact, button matches input width
+   - clear focus styles for keyboard users
+*/
+
+/* base reset for this file only */
+.add-form, .add-form * { box-sizing: border-box; }
+
+/* Page container */
+.container {
+  width: 100%;
+  max-width: 900px;
+ margin: 50px auto;
+ margin-left: 300px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Card wrapper */
+.add-form {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(8, 15, 25, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: visible; /* keep content visible; no forced scroll */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form title if you add one */
+.add-form .title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1724;
+  margin-bottom: 4px;
+}
+
+/* Field group */
+.add-recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels */
+.add-recipe label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  display: inline-block;
+}
+
+/* Common input style */
+.input,
+.input-textarea {
+  width: 100%;
+  padding: 9px 10px;         /* slightly compact */
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: #fbfdff;
+  color: #0f1724;
+  font-size: 14px;
+  transition: border-color .14s ease, box-shadow .14s ease, transform .12s ease;
+  outline: none;
+  resize: vertical;          /* textarea only; harmless on inputs */
+}
+
+/* Make file input consistent */
+.input[type="file"] {
+  padding: 8px 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Textarea specific */
+.input-textarea { 
+  min-height: 110px;
+  line-height: 1.45;
+}
+
+/* Hover and focus states (accessible) */
+.input:hover,
+.input-textarea:hover {
+  border-color: #a8b4c9;
+}
+
+.input:focus,
+.input-textarea:focus {
+  border-color: #5ee4b1;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Full-width action button that matches inputs */
+.add-button {
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+  background: #d4f6e8;    /* requested color */
+  color: #02131a;
+  font-size: 15px;
+  font-weight: 300;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.06);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(3, 16, 20, 0.06);
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+
+/* Button hover & active — subtle */
+.add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(3,16,20,0.08);
+  background: #bfeedd;
+}
+.add-button:active {
+  transform: translateY(0);
+}
+
+/* Remove browser outline but keep visible focus ring for keyboard users */
+.add-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  border-color: rgba(37,99,235,0.4);
+}
+
+/* Error text (if you show one) */
+.add-form .error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: -6px;
+}
+
+/* Small helper / hint beneath inputs */
+.add-form .hint {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Responsive: two-column layout for Title & Time on wide screens */
+@media (min-width: 860px) {
+  .add-form .two-cols {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* keep Add button aligned with inputs */
+  .add-button {
+    max-width: 360px; /* optional: keeps button visually balanced on very wide screens */
+    align-self: flex-start;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+  .container { margin: 28px auto; padding: 0 12px; }
+  .add-form { padding: 16px; gap: 12px; border-radius: 10px; }
+  .add-recipe label { font-size: 13px; }
+  .input, .input-textarea { font-size: 13px; padding: 8px 9px; }
+  .add-button { font-size: 14px; padding: 10px; }
+}
+
+/* Utility: ensure no element causes unexpected page scroll inside typical modal use
+   NOTE: Do not set body overflow here — modal logic should manage body scroll when open. */
+.add-form img.preview {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin-top: 8px;
+}
+
+/* Prevent long unbroken text from stretching layout */
+.input, .input-textarea { word-break: break-word; }

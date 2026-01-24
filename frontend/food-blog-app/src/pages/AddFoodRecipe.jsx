@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../AddRecipe.css";
 
 export default function AddFoodRecipe() {
   const [recipeData, setRecipeData] = useState({});
@@ -29,8 +30,8 @@ export default function AddFoodRecipe() {
   return (
     <>
       <div className="container">
-        <form className="form" onSubmit={onHandleSubmit}>
-          <div className="form-control">
+        <form className="add-form" onSubmit={onHandleSubmit}>
+          <div className="add-recipe">
             <label>Title</label>
             <input
               type="text"
@@ -39,7 +40,7 @@ export default function AddFoodRecipe() {
               onChange={onHandleChange}
             ></input>
           </div>
-          <div className="form-control">
+          <div className="add-recipe">
             <label>Time</label>
             <input
               type="text"
@@ -48,7 +49,7 @@ export default function AddFoodRecipe() {
               onChange={onHandleChange}
             ></input>
           </div>
-          <div className="form-control">
+          <div className="add-recipe">
             <label>Ingredients</label>
             <textarea
               type="text"
@@ -58,7 +59,7 @@ export default function AddFoodRecipe() {
               onChange={onHandleChange}
             ></textarea>
           </div>
-          <div className="form-control">
+          <div className="add-recipe">
             <label>Instructions</label>
             <textarea
               type="text"
@@ -68,7 +69,7 @@ export default function AddFoodRecipe() {
               onChange={onHandleChange}
             ></textarea>
           </div>
-          <div className="form-control">
+          <div className="add-recipe">
             <label>Recipe Image</label>
             <input
               type="file"
@@ -77,7 +78,7 @@ export default function AddFoodRecipe() {
               onChange={onHandleChange}
             ></input>
           </div>
-          <button type="submit">Add Recipe</button>
+          <button className="add-button" type="submit">Add Recipe</button>
         </form>
       </div>
     </>
@@ -116,7 +117,7 @@ export default function AddFoodRecipe() {
 //     <>
 //       <div className="container">
 //         <form className="form" onSubmit={onHandleSubmit}>
-//           <div className="form-control">
+//           <div className="add-recipe">
 //             <label>Title</label>
 //             <input
 //               type="text"
@@ -125,7 +126,7 @@ export default function AddFoodRecipe() {
 //               onChange={onHandleChange}
 //             ></input>
 //           </div>
-//           <div className="form-control">
+//           <div className="add-recipe">
 //             <label>Time</label>
 //             <input
 //               type="text"
@@ -134,7 +135,7 @@ export default function AddFoodRecipe() {
 //               onChange={onHandleChange}
 //             ></input>
 //           </div>
-//           <div className="form-control">
+//           <div className="add-recipe">
 //             <label>Ingredients</label>
 //             <textarea
 //               type="text"
@@ -144,7 +145,7 @@ export default function AddFoodRecipe() {
 //               onChange={onHandleChange}
 //             ></textarea>
 //           </div>
-//           <div className="form-control">
+//           <div className="add-recipe">
 //             <label>Instructions</label>
 //             <textarea
 //               type="text"
@@ -154,7 +155,7 @@ export default function AddFoodRecipe() {
 //               onChange={onHandleChange}
 //             ></textarea>
 //           </div>
-//           <div className="form-control">
+//           <div className="add-recipe">
 //             <label>Recipe Image</label>
 //             <input
 //               type="file"
